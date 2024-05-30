@@ -1,82 +1,90 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+  <link rel="shortcut icon" type="image/x-icon" href="public/favicon.ico">
   <title>yamatech.github.io</title>
-  <link rel="stylesheet" href="src/style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 1.5em;
+      margin: 0.8em 0;
+    }
+
+    a {
+      text-decoration: none;
+      font-size: 1em;
+      color: cornflowerblue;
+    }
+
+    p {
+      font-size: 0.8em;
+    }
+
+    .content {
+      max-width: 600px;
+    }
+
+    .card {
+      display: inline-block;
+      width: 200px;
+      height: 200px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      padding: 10px;
+      margin: 10px;
+    }
+
+    .image-container {
+      width: 100px;
+      height: 100px;
+      background-color: #808080;
+      border: 1px solid gray;
+      border-radius: 20%;
+      box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.5);
+      margin: 5px;
+    }
+
+    footer {
+      margin-top: 50px;
+      text-align: center;
+    }
+  </style>
 </head>
 
 <body>
-  <header>
-    <h1 class="header_title"><a href="index.html">yamatech_log</a></h1>
-  </header>
-
-  <div class="wrapper">
-    <h2>"yamatech_log" - yamatech.github.io</h2>
-    <div class="imag-box"><img src="src/img/mark_koujichu.png" alt="Under construction.">
-      <img src="src/img/ojigi_animal_inu.png" alt="Sorry...">
+  <div class="content">
+    <div class="card">
+      <img src="images/clock_icon.png" class="image-container" alt="Clock Icon" width="100" height="100" />
+      <h1>Clock app</h1>
+      <a href="js_clock/index.html">Sample</a> |
+      <a href="https://github.com/yamatech/js_clock">Repository</a>
     </div>
-    <p>Sorry, now under construction...</p>
-    <p>当サイトは仮設サイトです。<br>現在、建設工事中のためご迷惑おかけしております。</p>
-
-    <h2>Information</h2>
-    <table border="1">
-      <caption>ホームページ建設計画のお知らせ</caption>
-      <tr>
-        <th>Webサイト名</th>
-        <td>yamatech_log</td>
-      </tr>
-      <tr>
-        <th>URL</th>
-        <td><a href="https://yamatech.github.io">https://yamatech.github.io/</td>
-      </tr>
-      <tr>
-        <th>サイト主</th>
-        <td>yamatech</td>
-      </tr>
-      <tr>
-        <th>Webサイトの概要</th>
-        <td>ポートフォリオ、ブログ等</td>
-      </tr>
-      <tr>
-        <th>着工日</th>
-        <td>2023/07/18</td>
-      </tr>
-      <tr>
-        <th>最新更新日</th>
-        <td>2023/09/14</td>
-      </tr>
-      <tr>
-        <th>完成予定日</th>
-        <td>未定</td>
-      </tr>
-    </table>
-
-    <h3>現在公開中の成果物</h3>
-    <h4><a href="https://yamatech.github.io/js_clock/">&quot;jsClock(alpha ver.)&quot;</a>
-    </h4>
-    <p>JavaScriptで作ったでっかく表示されるデジタル時計(試作品)です。
-      <br>ライトモードとダークモード切り替えられます。ただそれだけです...<br>
-      が、将来的にはPWAにするつもりです<br>
-      リポ &rArr; <a href="https://github.com/yamatech/js_clock">https://github.com/yamatech/js_clock</a>
-    </p>
-
-    <h4><a href="copilot/generate_table.html" target="_blank">&quot;GitHub copilotで生成したtableのサンプル&quot;</a></h4>
-    <p>上の「ホームページ建設計画のお知らせ」表は、<br>試験的にGitHub copilotでテーブルのテンプレートを作成したものを利用しました。<br>成果物としてサンプルページを公開します。<br> &rArr; <a
-        href="https://github.com/yamatech/yamatech.github.io/tree/master/copilot" target="_blank">ソースコード</a>
-    </p>
-
-    <h3>関連リンク</h3>
-    <ul>
-      <li><a href="https://soundcloud.com/user-639578788">SoundCloud</a>：ﾔﾏﾀﾞﾃｸﾉというﾕﾆｯﾄ名で音楽作ってます</li>
-      <li><a href="https://www.youtube.com/@-yamadatechno-4130/videos">YouTube</a>：ﾔﾏﾀﾞﾃｸﾉの音楽ビデオです</li>
-      <li><a href="https://twitter.com/yamada_techno">Twitter</a>：ﾔﾏﾀﾞﾃｸﾉのツイッターです</li>
-    </ul>
-  </div>
+    <div class="card">
+      <img src="images/note_icon.png" class="image-container" alt="Note Icon" width="100" height="100" />
+      <h1>Note app</h1>
+      <a href="note_app/index.html">Sample</a> |
+      <a href="https://github.com/yamatech/note-vue">Repository</a>
+    </div>
+    <footer>
+      <p>
+        &copy;
+        <script>document.write(new Date().getFullYear());</script> <a href="https://yamatech.github.io">yamatech.github.io</a>
+      </p>
+    </footer>
 </body>
 
 </html>
