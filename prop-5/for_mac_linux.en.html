@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For macOS/Linux - Prop-5</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo"><a href="index.en.html">Prop-<span>5</span></a></div>
+      <nav>
+        <ul>
+          <li><a href="index.en.html">Home</a></li>
+          <li><a href="readme.en.html">About</a></li>
+          <li><a href="manual.en.html">User Manual</a></li>
+          <li><a href="how_to_build.en.html">Build Guide</a></li>
+          <li><a href="index.html">日本語</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="doc-layout">
+      <aside class="doc-sidebar">
+        
+<div class="doc-sidebar-sticky">
+  <h3>Documents</h3>
+  <ul>
+    <li><a href="readme.en.html" id="link-readme-en">About (README)</a></li>
+    <li><a href="manual.en.html" id="link-manual-en">User Manual</a></li>
+    <li><a href="how_to_build.en.html" id="link-how_to_build-en">Build Guide</a></li>
+    <li><a href="for_mac_linux.en.html" id="link-for_mac_linux-en">macOS/Linux Support</a></li>
+  </ul>
+  <h3>Language</h3>
+  <ul>
+    <li><a href="index.html" id="lang-switch-ja">日本語</a></li>
+    <li><a href="#" class="active">English</a></li>
+  </ul>
+</div>
+
+      </aside>
+      <article class="doc-content markdown-body">
+        <h1>For macOS and Linux Users</h1>
+<h3>About macOS and Linux Support</h3>
+<p>Currently, official binaries (release packages) are not provided for macOS and Linux because the developer only has a Windows development environment and cannot test the software on physical macOS or Linux devices.</p>
+<p>However, since this project is built with the JUCE framework, you can compile it from source on macOS or Linux if you have a C++ and CMake development environment set up.</p>
+<p>If you would like to build it yourself, please refer to the following guide:</p>
+<ul>
+<li><a href="how_to_build.en.html">Build Instructions</a></li>
+</ul>
+<p>Under the GNU GPLv3 license, we highly encourage you to fork, modify, and distribute your own derived versions. Contributions and forks to support macOS or Linux are very welcome!</p>
+
+
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-links">
+        <a href="readme.en.html">About</a>
+        <a href="manual.en.html">User Manual</a>
+        <a href="how_to_build.en.html">Build Guide</a>
+        <a href="index.html">日本語 Portal</a>
+      </div>
+      <p>Developer: yamatech (yamatechmusic@gmail.com)</p>
+      <p>License: GPLv3 | Disclaimer: Sequential and Prophet-5 are registered trademarks of Sequential LLC. This project is unofficial and not affiliated with Sequential LLC.</p>
+    </div>
+  </footer>
+
+  <script>
+    // アクティブなサイドバーリンクを強調表示
+    const activeId = "for_mac_linux.en";
+    const activeLink = document.getElementById("link-" + activeId.replace('.', '-'));
+    if (activeLink) {
+      activeLink.classList.add("active");
+    }
+
+    // 言語切り替えリンクの動的設定
+    const langSwitchJa = document.getElementById("lang-switch-ja");
+    const langSwitchEn = document.getElementById("lang-switch-en");
+    
+    if (langSwitchJa) {
+      // 英語版から日本語版の対応するページへ
+      const targetMap = {
+        'readme.en': 'readme.html',
+        'manual.en': 'manual.html',
+        'how_to_build.en': 'how_to_build.html',
+        'for_mac_linux.en': 'for_mac_linux.html'
+      };
+      langSwitchJa.href = targetMap[activeId] || 'index.html';
+    }
+    if (langSwitchEn) {
+      // 日本語版から英語版の対応するページへ
+      const targetMap = {
+        'readme': 'readme.en.html',
+        'manual': 'manual.en.html',
+        'how_to_build': 'how_to_build.en.html',
+        'for_mac_linux': 'for_mac_linux.en.html'
+      };
+      langSwitchEn.href = targetMap[activeId] || 'index.en.html';
+    }
+  </script>
+</body>
+</html>

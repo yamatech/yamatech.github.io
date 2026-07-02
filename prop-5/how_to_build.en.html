@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build Guide - Prop-5</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo"><a href="index.en.html">Prop-<span>5</span></a></div>
+      <nav>
+        <ul>
+          <li><a href="index.en.html">Home</a></li>
+          <li><a href="readme.en.html">About</a></li>
+          <li><a href="manual.en.html">User Manual</a></li>
+          <li><a href="how_to_build.en.html">Build Guide</a></li>
+          <li><a href="index.html">日本語</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="doc-layout">
+      <aside class="doc-sidebar">
+        
+<div class="doc-sidebar-sticky">
+  <h3>Documents</h3>
+  <ul>
+    <li><a href="readme.en.html" id="link-readme-en">About (README)</a></li>
+    <li><a href="manual.en.html" id="link-manual-en">User Manual</a></li>
+    <li><a href="how_to_build.en.html" id="link-how_to_build-en">Build Guide</a></li>
+    <li><a href="for_mac_linux.en.html" id="link-for_mac_linux-en">macOS/Linux Support</a></li>
+  </ul>
+  <h3>Language</h3>
+  <ul>
+    <li><a href="index.html" id="lang-switch-ja">日本語</a></li>
+    <li><a href="#" class="active">English</a></li>
+  </ul>
+</div>
+
+      </aside>
+      <article class="doc-content markdown-body">
+        <h1>Prop-5 Build Instructions (How to Build)</h1>
+<p><em>Note: This is a Markdown file. If you find the PDF version easier to read, please refer to the <a https://github.com/yamatech/Prop-5/tree/main/docs/docs_PDF>docs_PDF</a> folder.</em></p>
+<p>This document is a guide for developers and users who wish to compile and build the Prop-5 source code themselves.</p>
+<blockquote>
+<p>[!NOTE]
+If you want to use the pre-built plug-ins (VST3) or the standalone app without compiling them yourself, please follow the &quot;Download and Installation Instructions (For End-Users)&quot; in <a href="readme.en.html">README.en.md</a>.</p>
+</blockquote>
+<hr>
+<h2>1. Prerequisites</h2>
+<p>To build this project, the following tools must be installed on your system in advance:</p>
+<ul>
+<li><strong>C++17 Compatible Compiler</strong><ul>
+<li><strong>Windows</strong>: Visual Studio 2022 (with &quot;Desktop development with C++&quot; workload)</li>
+<li><strong>macOS</strong>: Xcode 15 or higher (including Command Line Tools)</li>
+<li><strong>Linux</strong>: Clang or GCC</li>
+</ul>
+</li>
+<li><strong>CMake</strong> (version 3.22 or higher)</li>
+<li><strong>Git</strong> (used for cloning the repository and retrieving JUCE)</li>
+</ul>
+<hr>
+<h2>2. Setup Instructions</h2>
+<p>This repository does not include the JUCE framework source code itself. Before building, you need to place JUCE in the root directory of the project.</p>
+<h3>① Clone the Repository</h3>
+<p>First, open your terminal or command prompt and clone this repository:</p>
+<pre><code class="language-bash">git clone https://github.com/yamatech/Prop-5.git Prop-5
+cd Prop-5
+</code></pre>
+<h3>② Place the JUCE Framework</h3>
+<p>Place the JUCE framework directly under the project root with the folder name <code>JUCE</code>.</p>
+<h4>[Method A] Get using Git (Recommended)</h4>
+<p>Clone the official JUCE repository and check out the version verified to work with this project (<code>7.0.12</code>):</p>
+<pre><code class="language-bash">git clone https://github.com/juce-framework/JUCE.git JUCE
+cd JUCE
+git checkout tags/7.0.12
+cd ..
+</code></pre>
+<h4>[Method B] Download Manually</h4>
+<ol>
+<li>Download the zip file from the <a href="https://juce.com/download/">JUCE Official Website</a>.</li>
+<li>Extract the file and place the <code>JUCE</code> folder directly in the root of this project.
+<em>(Make sure <code>Prop-5/JUCE/CMakeLists.txt</code> exists in this layout)</em></li>
+</ol>
+<hr>
+<h2>3. How to Build</h2>
+<p>Use CMake for building. Execute the following commands in the root directory of the project.</p>
+<h3>① Create and Configure Build Directory</h3>
+<p>Run CMake to generate the build environment:</p>
+<pre><code class="language-bash">mkdir build
+cd build
+cmake ..
+</code></pre>
+<h3>② Run the Compilation (Build)</h3>
+<p>Build the plugin and standalone app:</p>
+<ul>
+<li><strong>To perform a Release Build (Recommended):</strong><pre><code class="language-bash">cmake --build . --config Release
+</code></pre>
+</li>
+<li><strong>To perform a Debug Build (for development):</strong><pre><code class="language-bash">cmake --build . --config Debug
+</code></pre>
+</li>
+</ul>
+<hr>
+<h2>4. About Build Artifacts</h2>
+<p>Upon a successful build, the plugin files for each format will be generated in the following directory:</p>
+<ul>
+<li><strong>Output Path:</strong><ul>
+<li><code>build/Prop-5_artefacts/Release/</code> (or <code>Debug/</code>)</li>
+</ul>
+</li>
+</ul>
+<h4>Convenient Setting: Copy Plugin After Build</h4>
+<p>On Windows, if you want to automatically copy the VST3 plug-in to a specific folder (e.g., <code>C:\Program Files\Common Files\VST3</code>) after a successful build, change the following line in <code>CMakeLists.txt</code> (located in the project root) from <code>FALSE</code> to <code>TRUE</code>:</p>
+<pre><code class="language-cmake">set(COPY_PLUGIN_AFTER_BUILD FALSE)
+</code></pre>
+<p>↓↓↓</p>
+<pre><code class="language-cmake">set(COPY_PLUGIN_AFTER_BUILD TRUE)
+</code></pre>
+<hr>
+<h2>5. License &amp; Disclaimer</h2>
+<ul>
+<li><strong>License:</strong>
+This project is licensed under the <strong>GNU General Public License v3 (GPLv3)</strong>. See the <code>LICENSE</code> file for details.</li>
+<li><strong>Disclaimer &amp; Trademarks:</strong><ul>
+<li><strong>Prophet-5</strong> and <strong>Sequential</strong> are registered trademarks of <strong>Sequential LLC</strong>.</li>
+<li>This software is an unofficial, independent fan-made clone/emulator and is <strong>not affiliated with, endorsed by, sponsored by, or associated with Sequential LLC or its affiliates in any way.</strong></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2>6. Contact</h2>
+<p>If you have any feedback, suggestions, or bug reports, please feel free to reach out to us at:</p>
+<ul>
+<li><strong>Email:</strong> <a href="mailto:yamatechmusic@gmail.com">yamatechmusic@gmail.com</a></li>
+<li><strong>Developer Name:</strong> yamatech</li>
+</ul>
+
+
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-links">
+        <a href="readme.en.html">About</a>
+        <a href="manual.en.html">User Manual</a>
+        <a href="how_to_build.en.html">Build Guide</a>
+        <a href="index.html">日本語 Portal</a>
+      </div>
+      <p>Developer: yamatech (yamatechmusic@gmail.com)</p>
+      <p>License: GPLv3 | Disclaimer: Sequential and Prophet-5 are registered trademarks of Sequential LLC. This project is unofficial and not affiliated with Sequential LLC.</p>
+    </div>
+  </footer>
+
+  <script>
+    // アクティブなサイドバーリンクを強調表示
+    const activeId = "how_to_build.en";
+    const activeLink = document.getElementById("link-" + activeId.replace('.', '-'));
+    if (activeLink) {
+      activeLink.classList.add("active");
+    }
+
+    // 言語切り替えリンクの動的設定
+    const langSwitchJa = document.getElementById("lang-switch-ja");
+    const langSwitchEn = document.getElementById("lang-switch-en");
+    
+    if (langSwitchJa) {
+      // 英語版から日本語版の対応するページへ
+      const targetMap = {
+        'readme.en': 'readme.html',
+        'manual.en': 'manual.html',
+        'how_to_build.en': 'how_to_build.html',
+        'for_mac_linux.en': 'for_mac_linux.html'
+      };
+      langSwitchJa.href = targetMap[activeId] || 'index.html';
+    }
+    if (langSwitchEn) {
+      // 日本語版から英語版の対応するページへ
+      const targetMap = {
+        'readme': 'readme.en.html',
+        'manual': 'manual.en.html',
+        'how_to_build': 'how_to_build.en.html',
+        'for_mac_linux': 'for_mac_linux.en.html'
+      };
+      langSwitchEn.href = targetMap[activeId] || 'index.en.html';
+    }
+  </script>
+</body>
+</html>

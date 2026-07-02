@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>概要 - Prop-5</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo"><a href="index.html">Prop-<span>5</span></a></div>
+      <nav>
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="readme.html">概要</a></li>
+          <li><a href="manual.html">取扱説明書</a></li>
+          <li><a href="how_to_build.html">ビルド手順</a></li>
+          <li><a href="index.en.html">English</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="doc-layout">
+      <aside class="doc-sidebar">
+        
+<div class="doc-sidebar-sticky">
+  <h3>ドキュメント</h3>
+  <ul>
+    <li><a href="readme.html" id="link-readme">概要 (README)</a></li>
+    <li><a href="manual.html" id="link-manual">取扱説明書</a></li>
+    <li><a href="how_to_build.html" id="link-how_to_build">ビルド手順</a></li>
+    <li><a href="for_mac_linux.html" id="link-for_mac_linux">macOS/Linux対応</a></li>
+  </ul>
+  <h3>言語</h3>
+  <ul>
+    <li><a href="#" class="active">日本語</a></li>
+    <li><a href="index.en.html" id="lang-switch-en">English</a></li>
+  </ul>
+</div>
+
+      </aside>
+      <article class="doc-content markdown-body">
+        <h1>Prop-5</h1>
+<p>The English version of the README is here: <a href="readme.en.html">README.en</a></p>
+<h2>概要</h2>
+<p>Prop-5 は、JUCE フレームワークを使用して開発されたシンセサイザー・オーディオプラグイン（VST3 / Standalone 形式）です。<br>このシンセサイザーは、アナログシンセサイザーの名機 Prophet-5 に影響を受けて、モデルとして作られました。<br>なお、このプロジェクトは一部AIコーディング（Gemini および Antigravity）を使用しております。</p>
+<h2>ダウンロードとインストール手順（一般ユーザー向け）</h2>
+<p>※本パッケージは現在 <strong>Windows専用 (64bit)</strong> です。ビルドせずにそのまま使用したい場合は、以下の手順に従ってください。</p>
+<h3>1. ZIPパッケージのダウンロードと展開</h3>
+<ol>
+<li><a href="https://github.com/yamatech/Prop-5/releases">GitHub Releases ページ</a> にアクセスします。</li>
+<li>最新リリース（Latest）の「Assets」セクションから、<code>Prop-5_v[バージョン]_[構成]_Windows.zip</code> をダウンロードします。</li>
+<li>ダウンロードした ZIP ファイルを任意のフォルダに解凍（展開）します。</li>
+</ol>
+<h3>2. インストーラーの実行とインストールオプション</h3>
+<ol>
+<li>展開したフォルダ内にある <code>Prop-5_v[バージョン]_[構成]_Installer.exe</code> を実行します。</li>
+<li>画面の指示に従ってインストールを行います。</li>
+<li>インストーラーの実行中、以下のインストール構成を選択できます：<ul>
+<li><strong>フルインストール</strong>: VST3 プラグインとスタンドアロン版アプリの両方をインストールします。（推奨）</li>
+<li><strong>スタンドアロン版のみ</strong>: DAWなしで単体起動できるアプリのみをインストールします。</li>
+<li><strong>VST3プラグインのみ</strong>: DAW（Cubase, Ableton Live, Studio One, Reaper など）で使用するプラグインのみをインストールします。</li>
+</ul>
+</li>
+</ol>
+<h3>3. アンインストール方法</h3>
+<p>アンインストールしたい場合は、Windowsの「設定」＞「アプリ」＞「インストールされているアプリ」から <strong>Prop-5</strong> を選択し、「アンインストール」を実行してください。</p>
+<h3>4. 取扱説明書 (マニュアル)</h3>
+<p>本パッケージには、取扱説明書などのドキュメント一式が同梱されています。使い方や各パラメーターの説明、およびプリセットの保存・読み込み方法などの詳細については、展開したフォルダ内の <code>docs/manual.md</code>（またはPDF版 <code>docs/docs_PDF/manual.pdf</code>）をご覧ください。</p>
+<p>このサイトでも取扱説明書 (マニュアル)を公開しております。</p>
+<ul>
+<li><a href="manual.html">取扱説明書</a></li>
+</ul>
+<hr>
+<h2>macOS / Linux版のご利用について</h2>
+<p>現在、公式リリースのパッケージは Windows 専用となっております。macOS および Linux 環境でご利用になりたい場合は、ソースコードからご自身でビルドしていただく必要があります。
+ビルドの手順については、以下のドキュメントをご参照ください。</p>
+<ul>
+<li><a href="how_to_build.html">ビルド手順書</a></li>
+</ul>
+<h3>概要（ビルドに必要なツール）</h3>
+<ol>
+<li>C++17 対応コンパイラ、CMake、Git を用意する。</li>
+<li>本リポジトリをクローンし、プロジェクト直下に JUCE フレームワーク（v7.0.12）を配置する。</li>
+<li>CMake を使用してビルドを行う。</li>
+</ol>
+<hr>
+<h2>ライセンス (License)</h2>
+<p>本プロジェクトは <strong>GNU General Public License v3 (GPLv3)</strong> のもとで公開されています。詳細については <a href="https://github.com/yamatech/Prop-5/blob/main/LICENSE" target="_blank">LICENSE</a> ファイルを参照してください。<br>本プロジェクトは JUCE フレームワークを使用しており、JUCE の GPLv3 ライセンス条項に従っています。</p>
+<p>This project is licensed under the <strong>GNU General Public License v3 (GPLv3)</strong>. See the <a href="https://github.com/yamatech/Prop-5/blob/main/LICENSE" target="_blank">LICENSE</a> file for details.<br>This project uses the JUCE framework under the terms of the JUCE GPLv3 license.</p>
+<h2>免責事項・商標について (Disclaimer &amp; Trademarks)</h2>
+<ul>
+<li><p><strong>Prophet-5</strong> および <strong>Sequential</strong> は <strong>Sequential LLC</strong> の登録商標です。</p>
+</li>
+<li><p>本ソフトウェアは個人が開発した非公式のクローン（トリビュート・エミュレータ）であり、<strong>Sequential LLC およびその関連会社とは一切関係がなく、公認、推奨、または支援を受けたものではありません。</strong></p>
+</li>
+<li><p><strong>Prophet-5</strong> and <strong>Sequential</strong> are registered trademarks of <strong>Sequential LLC</strong>.</p>
+</li>
+<li><p>This software is an unofficial, independent fan-made clone/emulator and is <strong>not affiliated with, endorsed by, sponsored by, or associated with Sequential LLC or its affiliates in any way.</strong></p>
+</li>
+</ul>
+<hr>
+<h2>連絡先 (Contact)</h2>
+<p>ご意見・ご感想、バグレポートなどがありましたら、以下のメールアドレスまでご連絡ください。</p>
+<ul>
+<li><strong>メールアドレス:</strong> <a href="mailto:yamatechmusic@gmail.com">yamatechmusic@gmail.com</a></li>
+<li><strong>開発者名:</strong> yamatech</li>
+</ul>
+
+
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-links">
+        <a href="readme.html">概要</a>
+        <a href="manual.html">取扱説明書</a>
+        <a href="how_to_build.html">ビルド手順</a>
+        <a href="index.en.html">English Portal</a>
+      </div>
+      <p>Developer: yamatech (yamatechmusic@gmail.com)</p>
+      <p>License: GPLv3 | Disclaimer: Sequential and Prophet-5 are registered trademarks of Sequential LLC. This project is unofficial and not affiliated with Sequential LLC.</p>
+    </div>
+  </footer>
+
+  <script>
+    // アクティブなサイドバーリンクを強調表示
+    const activeId = "readme";
+    const activeLink = document.getElementById("link-" + activeId.replace('.', '-'));
+    if (activeLink) {
+      activeLink.classList.add("active");
+    }
+
+    // 言語切り替えリンクの動的設定
+    const langSwitchJa = document.getElementById("lang-switch-ja");
+    const langSwitchEn = document.getElementById("lang-switch-en");
+    
+    if (langSwitchJa) {
+      // 英語版から日本語版の対応するページへ
+      const targetMap = {
+        'readme.en': 'readme.html',
+        'manual.en': 'manual.html',
+        'how_to_build.en': 'how_to_build.html',
+        'for_mac_linux.en': 'for_mac_linux.html'
+      };
+      langSwitchJa.href = targetMap[activeId] || 'index.html';
+    }
+    if (langSwitchEn) {
+      // 日本語版から英語版の対応するページへ
+      const targetMap = {
+        'readme': 'readme.en.html',
+        'manual': 'manual.en.html',
+        'how_to_build': 'how_to_build.en.html',
+        'for_mac_linux': 'for_mac_linux.en.html'
+      };
+      langSwitchEn.href = targetMap[activeId] || 'index.en.html';
+    }
+  </script>
+</body>
+</html>
