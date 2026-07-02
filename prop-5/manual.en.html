@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Manual - Prop-5</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo"><a href="index.en.html">Prop-<span>5</span></a></div>
+      <nav>
+        <ul>
+          <li><a href="index.en.html">Home</a></li>
+          <li><a href="readme.en.html">About</a></li>
+          <li><a href="manual.en.html">User Manual</a></li>
+          <li><a href="how_to_build.en.html">Build Guide</a></li>
+          <li><a href="index.html">日本語</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="doc-layout">
+      <aside class="doc-sidebar">
+
+        <div class="doc-sidebar-sticky">
+          <h3>Documents</h3>
+          <ul>
+            <li><a href="readme.en.html" id="link-readme-en">About (README)</a></li>
+            <li><a href="manual.en.html" id="link-manual-en">User Manual</a></li>
+            <li><a href="how_to_build.en.html" id="link-how_to_build-en">Build Guide</a></li>
+            <li><a href="for_mac_linux.en.html" id="link-for_mac_linux-en">macOS/Linux Support</a></li>
+          </ul>
+          <h3>Language</h3>
+          <ul>
+            <li><a href="index.html" id="lang-switch-ja">日本語</a></li>
+            <li><a href="#" class="active">English</a></li>
+          </ul>
+        </div>
+
+      </aside>
+      <article class="doc-content markdown-body">
+        <h1>Prop-5 User Manual</h1>
+        <p><em>Note: This is a Markdown file. If you find the PDF version easier to read, please refer to the <a
+              https://github.com/yamatech/Prop-5/tree/main/docs/docs_PDF>docs_PDF</a> folder.</em></p>
+        <p>Prop-5 is a polyphonic synthesizer audio plugin (VST3 / Standalone formats) developed using the JUCE
+          framework, inspired by the classic analog synthesizer &quot;Prophet-5&quot;.</p>
+        <hr>
+        <h2>1. Disclaimer &amp; Trademarks</h2>
+        <ul>
+          <li><strong>Prophet-5</strong> and <strong>Sequential</strong> are registered trademarks of <strong>Sequential
+              LLC</strong>.</li>
+          <li>This software is an unofficial, independent fan-made clone/emulator and is <strong>not affiliated with,
+              endorsed by, sponsored by, or associated with Sequential LLC or its affiliates in any way.</strong></li>
+        </ul>
+        <hr>
+        <h2>2. System Requirements, Installation &amp; Operation</h2>
+        <h3>2.1 System Requirements</h3>
+        <ul>
+          <li><strong>OS:</strong> Windows 10 / 11 (64-bit)</li>
+        </ul>
+        <h3>2.2 Installation Steps</h3>
+        <ol>
+          <li>Run the official installer (<code>Prop-5_v[Version]_Setup.exe</code>).</li>
+          <li>Follow the on-screen instructions. You can choose which components to install:<ul>
+              <li><strong>Full Installation</strong>: Installs both the VST3 plugin and the Standalone application.
+                (Recommended)</li>
+              <li><strong>Standalone Only</strong>: Installs only the Standalone application.</li>
+              <li><strong>VST3 Only</strong>: Installs only the VST3 plugin.</li>
+            </ul>
+          </li>
+          <li>Once installation is complete, restart or re-scan your DAW (Cubase, Ableton Live, Studio One, Reaper,
+            etc.), and the plugin will be recognized automatically.</li>
+        </ol>
+        <p><em>Note: The VST3 plugin will be installed to <code>C:\Program Files\Common Files\VST3\Prop-5.vst3</code>,
+            and the Standalone application will be installed to <code>C:\Program Files\Prop-5\</code>.</em></p>
+        <h3>2.3 Running the Application</h3>
+        <ul>
+          <li><strong>VST3 Plugin</strong>: Insert &quot;Prop-5&quot; from your DAW&#39;s plugin list.</li>
+          <li><strong>Standalone Application</strong>: Launch &quot;Prop-5&quot; from the desktop shortcut or the Start
+            menu. After launching, click the &quot;SETTINGS&quot; button at the bottom of the window to configure your
+            audio/MIDI device settings.</li>
+        </ul>
+        <h3>2.4 Uninstallation</h3>
+        <p>Go to Windows <strong>Settings</strong> &gt; <strong>Apps</strong> &gt; <strong>Installed apps</strong>,
+          select <strong>Prop-5</strong>, and click <strong>Uninstall</strong>. The related files will be automatically
+          removed.</p>
+        <hr>
+        <h2>3. Interface &amp; Basic Operation</h2>
+        <p>The interface mimics the layout of a classic analog synthesizer. The sound synthesis sections (OSCILLATOR,
+          MIXER, FILTER, ENVELOPES) and global controls (GLOBAL) are located at the top/main area, while the preset
+          management area (PRESET) and settings button (SETTINGS) are located at the bottom.</p>
+        <h3>3.1 Preset &amp; Utility Area (Bottom Bar)</h3>
+        <img src="assets/preset-section.png" alt="Preset Utility Area" width="600px">
+        <ul>
+          <li><strong>PRESET ComboBox:</strong> Click to view and select from factory presets and user presets.</li>
+          <li><strong><code>&lt;</code> / <code>&gt;</code> (PREV / NEXT Buttons):</strong> Switch to the previous or
+            next active preset.</li>
+          <li><strong>RESET Button:</strong> Resets the edited parameters back to the initial state of the currently
+            selected preset.</li>
+          <li><strong>SAVE Button:</strong> Saves the current settings as a user preset file (extension:
+            <code>.prop5</code>).</li>
+          <li><strong>LOAD Button:</strong> Manually loads a saved <code>.prop5</code> preset file.</li>
+          <li><strong>SETTINGS Button:</strong> Opens the settings overlay where you can adjust the following:<ul>
+              <li><strong>Preset Folder:</strong> Select a folder for scanning and saving user presets. You can also
+                reset it to the default folder.</li>
+              <li><strong>Window Scale:</strong> Resize the plugin window interface (e.g., from 1.0x to 2.0x).</li>
+            </ul>
+          </li>
+        </ul>
+        <hr>
+        <h2>4. Section &amp; Parameter Specifications</h2>
+        <img src="assets/prop5-parameter.png" alt="Parameter screen" width="600px">
+        <h3>4.1 OSCILLATOR A (①)</h3>
+        <ul>
+          <li><strong>FREQ A (0.0625 to 32.0):</strong> Sets the base pitch (octave) of Oscillator A.</li>
+          <li><strong>PW A (5% to 95%):</strong> Adjusts the pulse width of the square wave (default: 50%).</li>
+          <li><strong>Sync (ON / OFF):</strong> Synchronizes Oscillator A to Oscillator B. Oscillator B acts as the
+            master, and Oscillator A as the slave. Modulating the pitch of Oscillator A creates classic, sharp sync
+            tones.</li>
+          <li><strong>Saw (ON / OFF):</strong> Enables the sawtooth wave output.</li>
+          <li><strong>Square (ON / OFF):</strong> Enables the square wave output (reflects the PW setting).
+            <em>(Note: Saw and Square waves can be active simultaneously and will be mixed together.)</em>
+          </li>
+        </ul>
+        <h3>4.2 OSCILLATOR B (②)</h3>
+        <ul>
+          <li><strong>FREQ B (0.0625 to 32.0):</strong> Sets the base pitch of Oscillator B.</li>
+          <li><strong>FINE B (-1.0 to +1.0):</strong> Fine-tunes the pitch of Oscillator B. Slightly detuning it against
+            Oscillator A creates a rich chorus effect.</li>
+          <li><strong>PW B (5% to 95%):</strong> Adjusts the pulse width of the square wave (default: 50%).</li>
+          <li><strong>Saw (ON / OFF):</strong> Enables the sawtooth wave output.</li>
+          <li><strong>Square (ON / OFF):</strong> Enables the square wave output.</li>
+          <li><strong>Triangle (ON / OFF):</strong> Enables the triangle wave output.</li>
+          <li><strong>Lo Mode (ON / OFF):</strong> Low-frequency mode. When enabled, Oscillator B runs at a very low
+            frequency, functioning as an extra LFO (primarily used as a modulation source via Poly Mod).</li>
+        </ul>
+        <h3>4.3 OSC MIX (③)</h3>
+        <ul>
+          <li><strong>OSC A (0.0 to 1.0):</strong> Adjusts the volume of Oscillator A.</li>
+          <li><strong>OSC B (0.0 to 1.0):</strong> Adjusts the volume of Oscillator B.</li>
+          <li><strong>NOISE (0.0 to 1.0):</strong> Adjusts the volume of the white noise generator. Useful for sound
+            effects and percussive tones.</li>
+        </ul>
+        <h3>4.4 FILTER (④)</h3>
+        <p>Simulates an analog low-pass ladder filter.</p>
+        <ul>
+          <li><strong>CUTOFF (20 Hz to 20,000 Hz):</strong> Sets the cutoff frequency of the filter. High frequencies
+            above this point are filtered out (uses a logarithmic scale).</li>
+          <li><strong>RESON (0.0 to 1.0):</strong> Emphasizes the frequencies around the cutoff point, adding sharpness
+            or a nasal quality to the sound.</li>
+          <li><strong>ENV AMT (0.0 to 1.0):</strong> Controls how much the filter envelope (VCF ENV) modulates the
+            cutoff frequency.</li>
+          <li><strong>VCF ENV (Filter Envelope):</strong> An ADSR envelope that controls the modulation of the VCF
+            Cutoff over time. The times can be adjusted from 1ms up to 15 seconds (15000 ms).<ul>
+              <li><strong>ATTACK:</strong> Time taken for the cutoff to reach its peak after a key is pressed.</li>
+              <li><strong>DECAY:</strong> Time taken for the cutoff to drop from the peak to the Sustain level.</li>
+              <li><strong>SUSTAIN (0.0 to 1.0):</strong> The level at which the cutoff is held while the key is pressed.
+              </li>
+              <li><strong>RELEASE:</strong> Time taken for the cutoff to return to its initial state after the key is
+                released.</li>
+            </ul>
+          </li>
+          <li><strong>Kb Track (OFF / HALF / FULL):</strong> Controls how much the cutoff frequency tracks the pitch of
+            the keys played. Useful for keeping high notes bright.</li>
+        </ul>
+        <h3>4.5 POLY-MOD (⑤)</h3>
+        <p>A modulation routing system applied independently per voice.</p>
+        <ul>
+          <li><strong>ENV AMT (0.0 to 1.0):</strong> The amount of modulation from the Filter Envelope (VCF ENV).</li>
+          <li><strong>OSC B AMT (0.0 to 1.0):</strong> The amount of modulation from Oscillator B&#39;s output.</li>
+          <li><strong>Destination Switches:</strong>
+            <ul>
+              <li><strong>Freq A (ON / OFF):</strong> Modulates the frequency (pitch) of Oscillator A (for FM-style
+                sounds).</li>
+              <li><strong>PW A (ON / OFF):</strong> Modulates the pulse width of Oscillator A.</li>
+              <li><strong>VCF (ON / OFF):</strong> Modulates the filter cutoff frequency.</li>
+            </ul>
+          </li>
+        </ul>
+        <h3>4.6 LFO (⑥)</h3>
+        <p>A global low-frequency oscillator for periodic modulation.</p>
+        <ul>
+          <li><strong>FREQ (0.1 Hz to 30.0 Hz):</strong> Sets the speed of the LFO.</li>
+          <li><strong>INIT AMT (0.0 to 1.0):</strong> Sets a baseline modulation amount applied even when the mod wheel
+            is down.</li>
+          <li><strong>SHAPE (Tri / Squ / Saw Buttons):</strong> Selects the LFO waveform (Triangle, Square, Sawtooth).
+          </li>
+        </ul>
+        <h3>4.7 WHEEL-MOD (⑦)</h3>
+        <p>A global modulation routing system scaled by the Mod Wheel (MIDI CC#1).</p>
+        <ul>
+          <li><strong>SRC MIX (0.0 to 1.0):</strong> Blends the modulation source between LFO and Noise
+            (<code>0.0</code> for LFO only, <code>1.0</code> for Noise only).</li>
+          <li><strong>Destination Switches:</strong>
+            <ul>
+              <li><strong>FREQ A (ON / OFF):</strong> Modulates the frequency of Oscillator A (vibrato effect, etc.).
+              </li>
+              <li><strong>FREQ B (ON / OFF):</strong> Modulates the frequency of Oscillator B.</li>
+              <li><strong>PW A (ON / OFF):</strong> Modulates the pulse width of Oscillator A.</li>
+              <li><strong>PW B (ON / OFF):</strong> Modulates the pulse width of Oscillator B.</li>
+              <li><strong>FILTER (ON / OFF):</strong> Modulates the filter cutoff frequency (wah-wah effect, etc.).</li>
+            </ul>
+          </li>
+        </ul>
+        <h3>4.8 WHEELS (⑧)</h3>
+        <ul>
+          <li><strong>PB (Pitch Bend) (-1.0 to +1.0):</strong> Temporarily controls pitch bends; returns to center
+            automatically.</li>
+          <li><strong>MW (Modulation Wheel) (0.0 to 1.0):</strong> Blends in the amount of modulation routed in the
+            WHEEL-MOD section.</li>
+        </ul>
+        <h3>4.9 VCA ENV (⑨)</h3>
+        <p>An ADSR envelope that controls the volume level over time. The times can be adjusted from 1ms up to 15
+          seconds (15000 ms).</p>
+        <ul>
+          <li><strong>ATTACK:</strong> Time taken for the volume to reach its peak.</li>
+          <li><strong>DECAY:</strong> Time taken for the volume to drop from the peak to the Sustain level.</li>
+          <li><strong>SUSTAIN (0.0 to 1.0):</strong> The volume level held while the key is pressed.</li>
+          <li><strong>RELEASE:</strong> Time taken for the volume to fade out completely after the key is released.</li>
+        </ul>
+        <h3>4.10 VELOCITY (⑩)</h3>
+        <ul>
+          <li><strong>FILT (0.0 to 1.0):</strong> Determines how much key velocity affects the VCF Cutoff.</li>
+          <li><strong>AMP (0.0 to 1.0):</strong> Determines how much key velocity affects the VCA ENV.</li>
+        </ul>
+        <h3>4.11 GLOBAL (⑪)</h3>
+        <ul>
+          <li><strong>GLIDE (0.0 to 5000.0 ms):</strong> Adjusts the portamento (glide) time between notes.</li>
+          <li><strong>TUNE (-1.0 to +1.0):</strong> Fine-tunes the master pitch.</li>
+          <li><strong>PB RANGE (0.0 to 12.0):</strong> Sets the maximum pitch bend range (PB) in semitones (default:
+            2.0, up to 1 octave).</li>
+          <li><strong>VOLUME (0.0 to 1.0):</strong> Adjusts the final output volume of the plugin.</li>
+          <li><strong>UNISON (ON / OFF):</strong> Layers all voices together for a thick, powerful sound.</li>
+          <li><strong>HOLD (ON / OFF):</strong> Bypasses the VCA ENV, causing notes to play continuously at maximum
+            volume when keys are pressed (toggles the internal VCA Mode). Useful for organ-like sustained tones.</li>
+        </ul>
+        <hr>
+        <h2>5. Preset &amp; Settings Directories</h2>
+        <p>User presets are saved in the default operating system Documents folder.</p>
+        <ul>
+          <li><strong>Default Path:</strong>
+            <ul>
+              <li><code>C:\Users\[Username]\Documents\Prop-5\Presets\</code></li>
+            </ul>
+          </li>
+        </ul>
+        <p>You can change this path to external storage or any other directory by clicking &quot;Select Folder&quot; in
+          the SETTINGS menu. You can reset it to the default folder at any time by clicking &quot;Default Folder&quot;.
+        </p>
+
+
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-links">
+        <a href="readme.en.html">About</a>
+        <a href="manual.en.html">User Manual</a>
+        <a href="how_to_build.en.html">Build Guide</a>
+        <a href="index.html">日本語 Portal</a>
+      </div>
+      <p>Developer: yamatech (yamatechmusic@gmail.com)</p>
+      <p>License: GPLv3 | Disclaimer: Sequential and Prophet-5 are registered trademarks of Sequential LLC. This project
+        is unofficial and not affiliated with Sequential LLC.</p>
+    </div>
+  </footer>
+
+  <script>
+    // アクティブなサイドバーリンクを強調表示
+    const activeId = "manual.en";
+    const activeLink = document.getElementById("link-" + activeId.replace('.', '-'));
+    if (activeLink) {
+      activeLink.classList.add("active");
+    }
+
+    // 言語切り替えリンクの動的設定
+    const langSwitchJa = document.getElementById("lang-switch-ja");
+    const langSwitchEn = document.getElementById("lang-switch-en");
+
+    if (langSwitchJa) {
+      // 英語版から日本語版の対応するページへ
+      const targetMap = {
+        'readme.en': 'readme.html',
+        'manual.en': 'manual.html',
+        'how_to_build.en': 'how_to_build.html',
+        'for_mac_linux.en': 'for_mac_linux.html'
+      };
+      langSwitchJa.href = targetMap[activeId] || 'index.html';
+    }
+    if (langSwitchEn) {
+      // 日本語版から英語版の対応するページへ
+      const targetMap = {
+        'readme': 'readme.en.html',
+        'manual': 'manual.en.html',
+        'how_to_build': 'how_to_build.en.html',
+        'for_mac_linux': 'for_mac_linux.en.html'
+      };
+      langSwitchEn.href = targetMap[activeId] || 'index.en.html';
+    }
+  </script>
+</body>
+
+</html>

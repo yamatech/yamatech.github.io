@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ビルド手順 - Prop-5</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo"><a href="index.html">Prop-<span>5</span></a></div>
+      <nav>
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="readme.html">概要</a></li>
+          <li><a href="manual.html">取扱説明書</a></li>
+          <li><a href="how_to_build.html">ビルド手順</a></li>
+          <li><a href="index.en.html">English</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="doc-layout">
+      <aside class="doc-sidebar">
+        
+<div class="doc-sidebar-sticky">
+  <h3>ドキュメント</h3>
+  <ul>
+    <li><a href="readme.html" id="link-readme">概要 (README)</a></li>
+    <li><a href="manual.html" id="link-manual">取扱説明書</a></li>
+    <li><a href="how_to_build.html" id="link-how_to_build">ビルド手順</a></li>
+    <li><a href="for_mac_linux.html" id="link-for_mac_linux">macOS/Linux対応</a></li>
+  </ul>
+  <h3>言語</h3>
+  <ul>
+    <li><a href="#" class="active">日本語</a></li>
+    <li><a href="index.en.html" id="lang-switch-en">English</a></li>
+  </ul>
+</div>
+
+      </aside>
+      <article class="doc-content markdown-body">
+        <h1>Prop-5 ビルド手順書 (How to Build)</h1>
+<p>※ この文書はマークダウンファイルです。PDFのほうが読みやすいという方は <a https://github.com/yamatech/Prop-5/tree/main/docs/docs_PDF>docs_PDF</a> フォルダをご覧ください。</p>
+<p>本ドキュメントは、Prop-5 のソースコードをご自身でコンパイル・ビルドして使用したい開発者やユーザー向けのガイドです。</p>
+<blockquote>
+<p>[!NOTE]
+すでにビルド済みのプラグイン（VST3）やスタンドアロンアプリをそのまま使用したい場合は、<a href="readme.html">README.md</a> の「ダウンロードとインストール手順（一般ユーザー向け）」に従ってください。</p>
+</blockquote>
+<hr>
+<h2>1. 前提条件 (Prerequisites)</h2>
+<p>ビルドを行うには、以下のツールが事前にシステムにインストールされている必要があります。</p>
+<ul>
+<li><strong>C++17 対応のコンパイラ</strong><ul>
+<li><strong>Windows</strong>: Visual Studio 2022 (「C++ によるデスクトップ開発」ワークロードを推奨)</li>
+<li><strong>macOS</strong>: Xcode 15 以上 (Command Line Tools を含む)</li>
+<li><strong>Linux</strong>: Clang または GCC</li>
+</ul>
+</li>
+<li><strong>CMake</strong> (バージョン 3.22 以上)</li>
+<li><strong>Git</strong> (リポジトリのクローンおよび JUCE の取得に使用)</li>
+</ul>
+<hr>
+<h2>2. セットアップ手順</h2>
+<p>本リポジトリには JUCE フレームワーク本体のソースコードは含まれていません。ビルドを開始する前に、プロジェクトのルートディレクトリに JUCE を配置する必要があります。</p>
+<h3>① リポジトリのクローン</h3>
+<p>まずはターミナルまたはコマンドプロンプトを開き、本リポジトリをクローンします。</p>
+<pre><code class="language-bash">git clone https://github.com/yamatech/Prop-5.git Prop-5
+cd Prop-5
+</code></pre>
+<h3>② JUCE フレームワークの配置</h3>
+<p>プロジェクトの直下に <code>JUCE</code> という名前で JUCE フレームワークを配置します。</p>
+<h4>【方法 A】 Git を使用して取得する (推奨)</h4>
+<p>公式の JUCE リポジトリをクローンし、プロジェクトで動作確認されているバージョン（<code>7.0.12</code>）をチェックアウトします。</p>
+<pre><code class="language-bash">git clone https://github.com/juce-framework/JUCE.git JUCE
+cd JUCE
+git checkout tags/7.0.12
+cd ..
+</code></pre>
+<h4>【方法 B】 手動でダウンロードする</h4>
+<ol>
+<li><a href="https://juce.com/download/">JUCE 公式サイトのダウンロードページ</a> から zip ファイルをダウンロードします。</li>
+<li>ダウンロードしたファイルを解凍し、中にある <code>JUCE</code> フォルダをプロジェクトのルート直下に配置します。
+<em>(※ <code>Prop-5/JUCE/CMakeLists.txt</code> が存在する階層構成にしてください)</em></li>
+</ol>
+<hr>
+<h2>3. ビルド方法</h2>
+<p>ビルドには CMake を使用します。プロジェクトのルートディレクトリで以下のコマンドを実行してください。</p>
+<h3>① ビルド用ディレクトリの作成と構成 (Configure)</h3>
+<p>CMake を実行してビルド環境を生成します。</p>
+<pre><code class="language-bash">mkdir build
+cd build
+cmake ..
+</code></pre>
+<h3>② コンパイルの実行 (Build)</h3>
+<p>プラグインおよびスタンドアロンアプリをビルドします。</p>
+<ul>
+<li><strong>リリースビルドを実行する場合（通常はこちらを推奨）:</strong><pre><code class="language-bash">cmake --build . --config Release
+</code></pre>
+</li>
+<li><strong>開発・デバッグ用ビルドを実行する場合:</strong><pre><code class="language-bash">cmake --build . --config Debug
+</code></pre>
+</li>
+</ul>
+<hr>
+<h2>4. ビルド成果物について</h2>
+<p>ビルドが正常に完了すると、以下のディレクトリにフォーマットごとのプラグインファイルが生成されます。</p>
+<ul>
+<li><strong>生成先パス:</strong><ul>
+<li><code>build/Prop-5_artefacts/Release/</code> (または <code>Debug/</code>)</li>
+</ul>
+</li>
+</ul>
+<h4>便利な設定：ビルド後の自動コピー</h4>
+<p>Windows 環境で、ビルドが成功した後に特定のフォルダ（例: <code>C:\Program Files\Common Files\VST3</code>）へ VST3 プラグインファイルを自動でコピーさせたい場合は、プロジェクトルートにある <code>CMakeLists.txt</code> 内の以下の行を <code>TRUE</code> に書き換えてください。</p>
+<pre><code class="language-cmake">set(COPY_PLUGIN_AFTER_BUILD FALSE)
+</code></pre>
+<p>↓↓↓</p>
+<pre><code class="language-cmake">set(COPY_PLUGIN_AFTER_BUILD TRUE)
+</code></pre>
+<hr>
+<h2>5. ライセンスと免責事項</h2>
+<ul>
+<li><strong>ライセンス:</strong>
+本プロジェクトは <strong>GNU General Public License v3 (GPLv3)</strong> に基づいて公開されています。詳細はパッケージ内の <code>LICENSE</code> ファイルを参照してください。</li>
+<li><strong>商標について:</strong><ul>
+<li><strong>Prophet-5</strong> および <strong>Sequential</strong> は <strong>Sequential LLC</strong> の登録商標です。</li>
+<li>本ソフトウェアは個人が開発した非公式のクローン（トリビュート・エミュレータ）であり、<strong>Sequential LLC およびその関連会社とは一切関係がなく、公認、推奨、または支援を受けたものではありません。</strong></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2>6. 連絡先 (Contact)</h2>
+<p>ご意見・ご感想、バグレポートなどがありましたら、以下のメールアドレスまでご連絡ください。</p>
+<ul>
+<li><strong>メールアドレス:</strong> <a href="mailto:yamatechmusic@gmail.com">yamatechmusic@gmail.com</a></li>
+<li><strong>開発者名:</strong> yamatech</li>
+</ul>
+
+
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-links">
+        <a href="readme.html">概要</a>
+        <a href="manual.html">取扱説明書</a>
+        <a href="how_to_build.html">ビルド手順</a>
+        <a href="index.en.html">English Portal</a>
+      </div>
+      <p>Developer: yamatech (yamatechmusic@gmail.com)</p>
+      <p>License: GPLv3 | Disclaimer: Sequential and Prophet-5 are registered trademarks of Sequential LLC. This project is unofficial and not affiliated with Sequential LLC.</p>
+    </div>
+  </footer>
+
+  <script>
+    // アクティブなサイドバーリンクを強調表示
+    const activeId = "how_to_build";
+    const activeLink = document.getElementById("link-" + activeId.replace('.', '-'));
+    if (activeLink) {
+      activeLink.classList.add("active");
+    }
+
+    // 言語切り替えリンクの動的設定
+    const langSwitchJa = document.getElementById("lang-switch-ja");
+    const langSwitchEn = document.getElementById("lang-switch-en");
+    
+    if (langSwitchJa) {
+      // 英語版から日本語版の対応するページへ
+      const targetMap = {
+        'readme.en': 'readme.html',
+        'manual.en': 'manual.html',
+        'how_to_build.en': 'how_to_build.html',
+        'for_mac_linux.en': 'for_mac_linux.html'
+      };
+      langSwitchJa.href = targetMap[activeId] || 'index.html';
+    }
+    if (langSwitchEn) {
+      // 日本語版から英語版の対応するページへ
+      const targetMap = {
+        'readme': 'readme.en.html',
+        'manual': 'manual.en.html',
+        'how_to_build': 'how_to_build.en.html',
+        'for_mac_linux': 'for_mac_linux.en.html'
+      };
+      langSwitchEn.href = targetMap[activeId] || 'index.en.html';
+    }
+  </script>
+</body>
+</html>

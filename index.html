@@ -36,26 +36,16 @@
 
     .content {
       max-width: 600px;
+      text-align: center;
     }
 
     .card {
-      display: inline-block;
-      width: 200px;
-      height: 200px;
-      border: 1px solid #ccc;
-      border-radius: 5px;
-      padding: 10px;
-      margin: 10px;
-    }
-
-    .image-container {
-      width: 100px;
-      height: 100px;
-      background-color: #808080;
-      border: 1px solid gray;
-      border-radius: 20%;
-      box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.5);
-      margin: 5px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 1rem;
     }
 
     footer {
@@ -68,23 +58,20 @@
 <body>
   <div class="content">
     <div class="card">
-      <img src="images/clock_icon.png" class="image-container" alt="Clock Icon" width="100" height="100" />
-      <h1>Clock app</h1>
-      <a href="js_clock/index.html">Sample</a> |
-      <a href="https://github.com/yamatech/js_clock">Repository</a>
+      <a href="prop-5/index.html" style="display: flex; gap: 1rem;">
+        <img src="images/prop5-icon.png" alt="Prop-5 icon" width="60px">
+        <h3>Prop-5</h3>
+      </a>
+      <p>Free VST Synthesizer</p>
     </div>
-    <div class="card">
-      <img src="images/note_icon.png" class="image-container" alt="Note Icon" width="100" height="100" />
-      <h1>Note app</h1>
-      <a href="note_app/index.html">Sample</a> |
-      <a href="https://github.com/yamatech/note-vue">Repository</a>
-    </div>
-    <footer>
-      <p>
-        &copy;
-        <script>document.write(new Date().getFullYear());</script> <a href="https://yamatech.github.io">yamatech.github.io</a>
-      </p>
-    </footer>
+  </div>
+  <footer>
+    <p>
+      &copy;
+      <script>document.write(new Date().getFullYear());</script> <a
+        href="https://yamatech.github.io">yamatech.github.io</a>
+    </p>
+  </footer>
 </body>
 
 </html>

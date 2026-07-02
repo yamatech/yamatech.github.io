@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>取扱説明書 - Prop-5</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo"><a href="index.html">Prop-<span>5</span></a></div>
+      <nav>
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="readme.html">概要</a></li>
+          <li><a href="manual.html">取扱説明書</a></li>
+          <li><a href="how_to_build.html">ビルド手順</a></li>
+          <li><a href="index.en.html">English</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="doc-layout">
+      <aside class="doc-sidebar">
+        
+<div class="doc-sidebar-sticky">
+  <h3>ドキュメント</h3>
+  <ul>
+    <li><a href="readme.html" id="link-readme">概要 (README)</a></li>
+    <li><a href="manual.html" id="link-manual">取扱説明書</a></li>
+    <li><a href="how_to_build.html" id="link-how_to_build">ビルド手順</a></li>
+    <li><a href="for_mac_linux.html" id="link-for_mac_linux">macOS/Linux対応</a></li>
+  </ul>
+  <h3>言語</h3>
+  <ul>
+    <li><a href="#" class="active">日本語</a></li>
+    <li><a href="index.en.html" id="lang-switch-en">English</a></li>
+  </ul>
+</div>
+
+      </aside>
+      <article class="doc-content markdown-body">
+        <h1>Prop-5 取扱説明書 (User Manual)</h1>
+<p>※ この文書はマークダウンファイルです。PDFのほうが読みやすいという方は <a https://github.com/yamatech/Prop-5/tree/main/docs/docs_PDF>docs_PDF</a> フォルダをご覧ください。</p>
+<p>Prop-5 は、アナログシンセサイザーの名機「Prophet-5」にインスパイアされ、JUCEフレームワークを用いて開発されたポリフォニック・シンセサイザー・オーディオプラグイン（VST3 / Standalone 形式）です。</p>
+<hr>
+<h2>1. 免責事項・商標について</h2>
+<ul>
+<li><strong>Prophet-5</strong> および <strong>Sequential</strong> は <strong>Sequential LLC</strong> の登録商標です。</li>
+<li>本ソフトウェアは個人が開発した非公式のクローン（トリビュート・エミュレータ）であり、<strong>Sequential LLC およびその関連会社とは一切関係がなく、公認、推奨、または支援を受けたものではありません。</strong></li>
+</ul>
+<hr>
+<h2>2. 動作環境とインストール・起動方法</h2>
+<h3>2.1 動作環境</h3>
+<ul>
+<li><strong>OS:</strong> Windows 10 / 11 (64-bit)</li>
+</ul>
+<h3>2.2 インストール手順</h3>
+<ol>
+<li>配布パッケージのインストーラー（<code>Prop-5_v[バージョン]_Setup.exe</code>）を実行します。</li>
+<li>画面の指示に従ってインストールを行います。インストーラー内では以下のコンポーネントを選択できます：<ul>
+<li><strong>フルインストール</strong>: VST3 プラグインとスタンドアロン版アプリの両方をインストールします。（推奨）</li>
+<li><strong>スタンドアロン版のみ</strong>: スタンドアロン版アプリのみをインストールします。</li>
+<li><strong>VST3プラグインのみ</strong>: VST3 プラグインのみをインストールします。</li>
+</ul>
+</li>
+<li>インストール完了後、DAW（Cubase、Ableton Live、Studio One、Reaper等）を起動または再スキャンすると、自動的にプラグインとして認識されます。</li>
+</ol>
+<p>※ VST3 プラグインは <code>C:\Program Files\Common Files\VST3\Prop-5.vst3</code> に、スタンドアロン版アプリは <code>C:\Program Files\Prop-5\</code> にインストールされます。</p>
+<h3>2.3 各形式の起動・実行方法</h3>
+<ul>
+<li><strong>VST3 プラグイン</strong>: お使いの DAW 内から「Prop-5」をインサートして使用します。</li>
+<li><strong>スタンドアロンアプリ</strong>: インストール時に作成されたデスクトップのショートカット、またはスタートメニューから「Prop-5」を起動します。起動後、画面下の「SETTINGS」ボタンから使用するオーディオ/MIDIデバイスの設定を行ってください。</li>
+</ul>
+<h3>2.4 アンインストール方法</h3>
+<p>Windowsの「設定」＞「アプリ」＞「インストールされているアプリ」から「Prop-5」を選択し、「アンインストール」を実行してください。関連ファイルが自動的に削除されます。</p>
+<hr>
+<h2>3. 画面構成と基本操作</h2>
+<p>画面はクラシックなアナログシンセサイザーのレイアウトを模しており、上部には音作り（OSCILLATOR, MIXER, FILTER, ENVELOPES）およびグローバル設定（GLOBAL）、下部にはプリセット管理エリア（PRESET）と設定ボタン（SETTINGS）が配置されています。</p>
+<h3>3.1 プリセット・管理エリア (最下部)</h3>
+<img src="assets/preset-section.png" alt="プリセット管理エリア" width="600px">
+<ul>
+<li><strong>PRESET コンボボックス:</strong> クリックすると、ファクトリープリセットおよびユーザープリセットの一覧が表示され、選択できます。</li>
+<li><strong><code>&lt;</code> / <code>&gt;</code> (PREV / NEXT ボタン):</strong> プリセットを前後に切り替えます。</li>
+<li><strong>RESET ボタン:</strong> 編集中のパラメータを選択しているプリセットの初期状態に戻します。</li>
+<li><strong>SAVE ボタン:</strong> 現在の音色設定をユーザープリセットファイル（拡張子 <code>.prop5</code>）として保存します。</li>
+<li><strong>LOAD ボタン:</strong> 保存された <code>.prop5</code> プリセットファイルを手動で読み込みます。</li>
+<li><strong>SETTINGS ボタン:</strong> 設定画面を表示します。設定画面では以下の項目を調整できます。<ul>
+<li><strong>Preset Folder:</strong> ユーザープリセットをスキャン・保存するフォルダの選択。デフォルトフォルダに戻すことも可能です。</li>
+<li><strong>Window Scale:</strong> プラグイン画面の表示サイズを調整できます。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2>4. 各セクションとパラメータ仕様</h2>
+<img src="assets/prop5-parameter.png" alt="パラメーター画面" width="600px">
+<h3>4.1 OSCILLATOR A (①)</h3>
+<ul>
+<li><strong>FREQ A (0.0625 〜 32.0):</strong> オシレーターAの基本ピッチ（オクターブ）を設定します。</li>
+<li><strong>PW A (5% 〜 95%):</strong> 矩形波（Square）のパルス幅を調整します（デフォルト: 50%）。</li>
+<li><strong>Sync (ON / OFF):</strong> オシレーターAをオシレーターBのピッチに同期（シンク）させます。オシレーターAのピッチを変化させることで、シンク特有の鋭く金属的な音色変化を作ることができます。</li>
+<li><strong>Saw (ON / OFF):</strong> ノコギリ波を出力します。</li>
+<li><strong>Square (ON / OFF):</strong> 矩形波を出力します。パルス幅（PW）の設定が反映されます。
+<em>(※ Saw と Square は同時にONにでき、ミックスして出力されます)</em></li>
+</ul>
+<h3>4.2 OSCILLATOR B (②)</h3>
+<ul>
+<li><strong>FREQ B (0.0625 〜 32.0):</strong> オシレーターBの基本ピッチを設定します。</li>
+<li><strong>FINE B (-1.0 〜 +1.0):</strong> オシレーターBのピッチを半音未満の単位で微調整します。オシレーターAに対してわずかにずらすことで、コーラス効果（デチューン）が得られます。</li>
+<li><strong>PW B (5% 〜 95%):</strong> 矩形波のパルス幅を調整します（デフォルト: 50%）。</li>
+<li><strong>Saw (ON / OFF):</strong> ノコギリ波を出力します。</li>
+<li><strong>Square (ON / OFF):</strong> 矩形波を出力します。</li>
+<li><strong>Triangle (ON / OFF):</strong> 三角波を出力します。</li>
+<li><strong>Lo Mode (ON / OFF):</strong> 低周波モード。ONにするとオシレーターBが超低周波（LFO）として動作し、主にモジュレーション源（Poly Mod等）として使用できます。</li>
+</ul>
+<h3>4.3 OSC MIX (③)</h3>
+<ul>
+<li><strong>OSC A (0.0 〜 1.0):</strong> オシレーターAのミックス音量を調整します。</li>
+<li><strong>OSC B (0.0 〜 1.0):</strong> オシレーターBのミックス音量を調整します。</li>
+<li><strong>NOISE (0.0 〜 1.0):</strong> ホワイトノイズのミックス音量を調整します。効果音やパーカッシブな音作りに適しています。</li>
+</ul>
+<h3>4.4 FILTER (④)</h3>
+<p>アナログのローパスラダーフィルターをシミュレートしています。</p>
+<ul>
+<li><strong>CUTOFF (20 Hz 〜 20,000 Hz):</strong> フィルターのカットオフ周波数を設定します。これより高い高音域の成分をカットします（対数カーブ採用）。</li>
+<li><strong>RESON (0.0 〜 1.0):</strong> カットオフ周波数付近の帯域を強調し、音にクセや鋭さを与えます。</li>
+<li><strong>ENV AMT (0.0 〜 1.0):</strong> フィルターエンベロープ（VCF ENV）がカットオフ周波数に与える影響の深さを調整します。</li>
+<li><strong>VCF ENV (フィルターエンベロープ):</strong> フィルターカットオフの経時的変化を設定するADSR方式のエンベロープです。それぞれ最小1msから最大15秒（15000 ms）まで設定可能です。<ul>
+<li><strong>ATTACK:</strong> 鍵盤を押してからカットオフが最大値に達するまでの時間。</li>
+<li><strong>DECAY:</strong> 最大値からSUSTAINレベルまで減衰する時間。</li>
+<li><strong>SUSTAIN (0.0 〜 1.0):</strong> 鍵盤を押し続けている間のカットオフの維持レベル。</li>
+<li><strong>RELEASE:</strong> 鍵盤を離してからカットオフが初期値に戻るまでの時間。</li>
+</ul>
+</li>
+<li><strong>Kb Track (OFF / HALF / FULL):</strong> 演奏する鍵盤の音高（ピッチ）に応じてカットオフ周波数を追従させる強さを設定します。高音域ほどフィルターを開き、明るい音を維持するのに使用します。</li>
+</ul>
+<h3>4.5 POLY-MOD (⑤)</h3>
+<p>各ボイスに独立して適用されるモジュレーションシステムです。</p>
+<ul>
+<li><strong>ENV AMT (0.0 〜 1.0):</strong> フィルターエンベロープ（VCF ENV）を変調源として使用する量。</li>
+<li><strong>OSC B AMT (0.0 〜 1.0):</strong> オシレーターBの出力信号を変調源として使用する量。</li>
+<li><strong>変調先スイッチ:</strong><ul>
+<li><strong>Freq A (ON / OFF):</strong> オシレーターAの周波数（ピッチ）を変調します（FM音源のような過激な音作りが可能）。</li>
+<li><strong>PW A (ON / OFF):</strong> オシレーターAのパルス幅（PW）を変調します。</li>
+<li><strong>VCF (ON / OFF):</strong> フィルターのカットオフ周波数を変調します。</li>
+</ul>
+</li>
+</ul>
+<h3>4.6 LFO (⑥)</h3>
+<p>全体のピッチやフィルターを周期的に変調する低周波発振器です。</p>
+<ul>
+<li><strong>FREQ (0.1 Hz 〜 30.0 Hz):</strong> LFOの振動速度を設定します。</li>
+<li><strong>INIT AMT (0.0 〜 1.0):</strong> モジュレーションホイールを動かさなくても、常に適用されるLFOの最低変調量を設定します。</li>
+<li><strong>SHAPE (Tri / Squ / Saw ボタン):</strong> LFOの波形（三角波、矩形波、ノコギリ波）を選択します。</li>
+</ul>
+<h3>4.7 WHEEL-MOD (⑦)</h3>
+<p>モジュレーションホイール（またはMIDIのCC#1）によって制御される、全体的なモジュレーションシステムです。</p>
+<ul>
+<li><strong>SRC MIX (0.0 〜 1.0):</strong> 変調源を「LFO」と「NOISE」の間でブレンドします（<code>0.0</code> でLFOのみ、<code>1.0</code> でノイズのみ）。</li>
+<li><strong>変調先スイッチ:</strong><ul>
+<li><strong>FREQ A (ON / OFF):</strong> オシレーターAの周波数（ピッチ）を変調します（ビブラート効果など）。</li>
+<li><strong>FREQ B (ON / OFF):</strong> オシレーターBの周波数（ピッチ）を変調します。</li>
+<li><strong>PW A (ON / OFF):</strong> オシレーターAのパルス幅を変調します。</li>
+<li><strong>PW B (ON / OFF):</strong> オシレーターBのパルス幅を変調します。</li>
+<li><strong>FILTER (ON / OFF):</strong> フィルターのカットオフ周波数を変調します（ワウ効果など）。</li>
+</ul>
+</li>
+</ul>
+<h3>4.8 WHEELS (⑧)</h3>
+<ul>
+<li><strong>PB (Pitch Bend) (-1.0 〜 +1.0):</strong> ピッチを一時的に上下させます。離すと自動でセンターに戻ります。</li>
+<li><strong>MW (Modulation Wheel) (0.0 〜 1.0):</strong> WHEEL-MODセクションで設定した変調を段階的に適用します。</li>
+</ul>
+<h3>4.9 VCA ENV (⑨)</h3>
+<p>音量（アンプ）の経時的変化を設定するADSR方式のエンベロープです。それぞれ最小1msから最大15秒（15000 ms）まで設定可能です。</p>
+<ul>
+<li><strong>ATTACK:</strong> 鍵盤を押してから最大音量に達するまでの時間。</li>
+<li><strong>DECAY:</strong> 最大音量からSUSTAINレベルまで減衰する時間.</li>
+<li><strong>SUSTAIN (0.0 〜 1.0):</strong> 鍵盤を押し続けている間の音量の維持レベル。</li>
+<li><strong>RELEASE:</strong> 鍵盤を離してから音が完全に消えるまでの時間。</li>
+</ul>
+<h3>4.10 VELOCITY (⑩)</h3>
+<ul>
+<li><strong>FILT (0.0 〜 1.0):</strong> 鍵盤を弾く強さ（ベロシティ）がフィルターカットオフに与える影響の強さを設定します。</li>
+<li><strong>AMP (0.0 〜 1.0):</strong> 鍵盤を弾く強さ（ベロシティ）が音量（VCA ENV）に与える影響の強さを設定します。</li>
+</ul>
+<h3>4.11 GLOBAL (⑪)</h3>
+<ul>
+<li><strong>GLIDE (0.0 〜 5000.0 ms):</strong> 音と音の間を滑らかに繋ぐポルタメント（グライド）の時間を設定します。</li>
+<li><strong>TUNE (-1.0 〜 +1.0):</strong> 全体のピッチを微調整します。</li>
+<li><strong>PB RANGE (0.0 〜 12.0):</strong> ピッチベンドホイール（PB）の最大変化幅を半音単位で設定します（デフォルト: 2.0、最大1オクターブ）。</li>
+<li><strong>VOLUME (0.0 〜 1.0):</strong> プラグイン全体の最終出力音量を調整します。</li>
+<li><strong>UNISON (ON / OFF):</strong> 全てのボイスを重ねて極太のサウンドを作るユニゾンモードを有効にします。</li>
+<li><strong>HOLD (ON / OFF):</strong> 音量エンベロープ（VCA ENV）をバイパスし、鍵盤を押している間（あるいは離しても）音が最大音量で出力され続けるゲート動作モードです（内部的な <code>VCA Mode</code> の切り替えを行います）。</li>
+</ul>
+<hr>
+<h2>5. プリセットと設定画面のフォルダ構成について</h2>
+<p>本プラグインのユーザープリセットは、OS標準のドキュメントフォルダに保存されます。</p>
+<ul>
+<li><strong>デフォルトの保存先:</strong><ul>
+<li><code>C:\Users\[ユーザー名]\Documents\Prop-5\Presets\</code></li>
+</ul>
+</li>
+</ul>
+<p>設定画面（SETTINGS）で「Select Folder」をクリックすることで、外部ストレージや他のフォルダにプリセットの保存先を任意で変更できます。また、「Default Folder」をクリックすれば、いつでもデフォルトのドキュメントフォルダに戻すことが可能です。</p>
+
+
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-links">
+        <a href="readme.html">概要</a>
+        <a href="manual.html">取扱説明書</a>
+        <a href="how_to_build.html">ビルド手順</a>
+        <a href="index.en.html">English Portal</a>
+      </div>
+      <p>Developer: yamatech (yamatechmusic@gmail.com)</p>
+      <p>License: GPLv3 | Disclaimer: Sequential and Prophet-5 are registered trademarks of Sequential LLC. This project is unofficial and not affiliated with Sequential LLC.</p>
+    </div>
+  </footer>
+
+  <script>
+    // アクティブなサイドバーリンクを強調表示
+    const activeId = "manual";
+    const activeLink = document.getElementById("link-" + activeId.replace('.', '-'));
+    if (activeLink) {
+      activeLink.classList.add("active");
+    }
+
+    // 言語切り替えリンクの動的設定
+    const langSwitchJa = document.getElementById("lang-switch-ja");
+    const langSwitchEn = document.getElementById("lang-switch-en");
+    
+    if (langSwitchJa) {
+      // 英語版から日本語版の対応するページへ
+      const targetMap = {
+        'readme.en': 'readme.html',
+        'manual.en': 'manual.html',
+        'how_to_build.en': 'how_to_build.html',
+        'for_mac_linux.en': 'for_mac_linux.html'
+      };
+      langSwitchJa.href = targetMap[activeId] || 'index.html';
+    }
+    if (langSwitchEn) {
+      // 日本語版から英語版の対応するページへ
+      const targetMap = {
+        'readme': 'readme.en.html',
+        'manual': 'manual.en.html',
+        'how_to_build': 'how_to_build.en.html',
+        'for_mac_linux': 'for_mac_linux.en.html'
+      };
+      langSwitchEn.href = targetMap[activeId] || 'index.en.html';
+    }
+  </script>
+</body>
+</html>
