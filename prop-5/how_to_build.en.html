@@ -57,12 +57,27 @@ If you want to use the pre-built plug-ins (VST3) or the standalone app without c
 <li><strong>C++17 Compatible Compiler</strong><ul>
 <li><strong>Windows</strong>: Visual Studio 2022 (with &quot;Desktop development with C++&quot; workload)</li>
 <li><strong>macOS</strong>: Xcode 15 or higher (including Command Line Tools)</li>
-<li><strong>Linux</strong>: Clang or GCC</li>
+<li><strong>Linux</strong>: Clang or GCC (on Ubuntu, installable via <code>sudo apt install build-essential</code>)</li>
 </ul>
 </li>
-<li><strong>CMake</strong> (version 3.22 or higher)</li>
+<li><strong>CMake</strong> (version 3.22 or higher)<ul>
+<li>For manual command-line builds, the <code>cmake</code> command must be installed separately.</li>
+<li><strong>Windows</strong>: Download and install it from the <a href="https://cmake.org/download/">CMake Official Download Page</a> (adding CMake to the system <code>PATH</code> during installation is recommended).</li>
+<li><strong>macOS</strong>: Download from the <a href="https://cmake.org/download/">CMake Official Download Page</a> or install via Homebrew (<code>brew install cmake</code>).</li>
+<li><strong>Linux (Ubuntu)</strong>: Install it by running <code>sudo apt install cmake</code>.</li>
+</ul>
+</li>
 <li><strong>Git</strong> (used for cloning the repository and retrieving JUCE)</li>
 </ul>
+<h3>Required Dependencies on Linux (Ubuntu)</h3>
+<p>When building on Linux (such as Ubuntu), please install the development libraries required by JUCE (for GUI and audio modules) in addition to the tools above:</p>
+<pre><code class="language-bash">sudo apt update
+sudo apt install -y \
+    libfreetype6-dev libfontconfig1-dev libasound2-dev \
+    libgl1-mesa-dev libx11-dev libxinerama-dev \
+    libxext-dev libxcursor-dev libxrandr-dev libxi-dev
+</code></pre>
+<p><em>(Note: Since this plugin does not use web browser or network features, <code>JUCE_WEB_BROWSER=0</code> and <code>JUCE_USE_CURL=0</code> are configured in <code>CMakeLists.txt</code>, so installing <code>webkit2gtk</code> or <code>gtk+-3.0</code> packages is not required.)</em></p>
 <hr>
 <h2>2. Setup Instructions</h2>
 <p>This repository does not include the JUCE framework source code itself. Before building, you need to place JUCE in the root directory of the project.</p>
